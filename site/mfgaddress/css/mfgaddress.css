@@ -1,0 +1,196 @@
+/* /mfgaddress — CAN QR landing page. Figma: CAN 505:4160 (desktop 1280), 505:4695 (mobile 402),
+   View table 505:4551 / 505:4642. Mobile values first, desktop (>= 768 px) in the media blocks. */
+
+/* ---- Our Bottling Plants: heading row (505:4731 mobile / 505:4325 desktop) ---- */
+.plants { padding-top: 16px; }
+.plants__head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; min-height: 35px; }
+.eyebrow { margin-bottom: 4px; font-family: var(--lato); font-weight: 500; font-size: 8px; line-height: 12px; letter-spacing: 1.61px;
+  text-transform: uppercase; color: var(--muted); white-space: nowrap; }
+.section-title { font-family: var(--text); font-weight: 700; font-size: 16px; line-height: normal; letter-spacing: -.28px; color: var(--ink); white-space: nowrap; }
+.plants__tools { display: flex; align-items: center; gap: 5.333px; }
+/* 93.333 at the 402 frame; narrower phones (down to ~345 px) shrink the field so heading, search and VIEW ALL stay on one row
+   (282 = 2 x 16 gutter + 165.3 heading + 8 gap + 5.333 gap + 70.2 VIEW ALL + 1). */
+.search { position: relative; display: flex; align-items: center; gap: 5.333px; width: clamp(64px, calc(100vw - 282px), 93.333px); height: 24px; padding: 0 12px 0 6px;
+  border: .667px solid var(--line-strong); border-radius: 666px; background: #fff; transition: width .2s ease, border-color .2s; }
+.search:focus-within { border-color: var(--ink); box-shadow: 0 0 0 2px rgba(244, 0, 9, .35); }
+.search img { flex: none; width: 10.667px; height: 10.667px; }
+/* Phones: Figma's 8 px text. The input is 16 px (so iOS does not zoom on focus) drawn at half size, which keeps the
+   placeholder and the typed text the same 8 px and vertically centred. Left = padding 6 + icon 10.667 + gap 5.333. */
+.search input { position: absolute; left: 22px; top: 0; width: calc((100% - 34px) * 2); height: 200%; transform: scale(.5); transform-origin: 0 0;
+  min-width: 0; border: 0; outline: 0; padding: 0; background: transparent; font-family: var(--lato);
+  font-size: 16px; color: var(--ink); text-transform: uppercase; }
+.search input::placeholder { font-family: var(--lato); font-weight: 400; font-size: 16px; color: var(--ink); text-transform: none; opacity: 1; }
+.search input::-webkit-search-cancel-button { -webkit-appearance: none; }
+.btn-dark { height: 24px; padding: 0 13.08px; border: 0; border-radius: 1188px; background: var(--ink); color: #fff; cursor: pointer;
+  font-family: var(--lato); font-weight: 500; font-size: 8px; line-height: normal; letter-spacing: 1.0107px; text-transform: uppercase; white-space: nowrap; }
+.btn-dark:hover { background: #3a3335; }
+@media (min-width: 768px) {
+  .plants { padding-top: 24px; }
+  .plants__head { flex-wrap: nowrap; min-height: 57px; }
+  .eyebrow { font-family: var(--text); font-weight: 400; font-size: 11.5px; line-height: 18.4px; }
+  .section-title { font-family: var(--lato); font-weight: 800; font-size: 28.537px; letter-spacing: -.4994px; }
+  .plants__tools { gap: 8px; }
+  .search { width: 140px; height: 36px; gap: 8px; padding: 0 18px 0 9px; border-width: 1px; border-radius: 999px; }
+  .search:focus-within { width: 220px; }
+  .search img { width: 16px; height: 16px; }
+  .search input { position: static; width: 100%; height: 100%; transform: none; font-family: var(--headline); font-weight: 300; font-size: 12px; }
+  .search input::placeholder { font-family: var(--headline); font-weight: 300; font-size: 12px; }
+  .btn-dark { height: 36px; padding: 0 19.619px; border-radius: 1782px; font-family: var(--text); font-weight: 600; font-size: 12px; letter-spacing: 1.516px; }
+}
+
+/* ---- Plant cards (505:4744 mobile / 505:4340 desktop). Designer (29 Oct): the row scrolls inside the content column —
+   it starts and ends where the heading / VIEW ALL / Explore tiles do and clips at both edges, so partly visible cards hint
+   at scrolling on both sides. No snapping (it would always align a card flush left and hide the left-hand hint). ---- */
+.plants__scroller { display: flex; align-items: flex-start; gap: 10px; height: 166px;
+  width: calc(100% - 2 * var(--gutter)); max-width: var(--content); margin: 16px auto 0; padding: 0;
+  overflow-x: auto; overflow-y: hidden; scrollbar-width: none; overscroll-behavior-x: contain; }
+.plants__scroller::-webkit-scrollbar { display: none; }
+.plants__scroller:has(.is-match) { height: auto; padding-bottom: 8px; }
+.plants__scroller:focus-visible { outline-offset: -2px; }
+.plant-card { flex: none; display: flex; flex-direction: column; gap: 7px; width: 236px;
+  padding: 13px 14px; border: 1px solid var(--line); border-radius: 13px; background: #fff; }
+.plant-card__code { align-self: flex-start; padding: 3px 6px; border: 1px solid rgba(244, 0, 9, .28); border-radius: 6px;
+  background: rgba(244, 0, 9, .1); color: var(--red-text); font-family: var(--text); font-weight: 600; font-size: 9.5px; line-height: normal; letter-spacing: .57px; }
+/* Figma box 70 px; the text shows 5 whole lines (65.55) so no part of a 6th line peeks out. */
+.plant-card__addr { height: 65.55px; margin-bottom: 4.45px; font-family: var(--text); font-size: 9.5px; line-height: 13.11px; color: var(--body);
+  display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 5; overflow: hidden; }
+.plant-card.is-match .plant-card__addr { height: auto; margin-bottom: 0; -webkit-line-clamp: unset; }
+.plant-card__lic { display: flex; align-items: center; gap: 6px; padding-top: 7px; border-top: 1px solid var(--line); }
+.plant-card__lic-label { font-family: var(--text); font-size: 7.5px; line-height: normal; letter-spacing: .825px; text-transform: uppercase; color: var(--muted-2); white-space: nowrap; }
+/* No copy icon on tiles (not in Figma; QA BUG-QRLP-004); the line keeps the 19 / 26.751 px row height the frames are built on. */
+.plant-card__lic-no { margin-left: auto; font-family: var(--mono); font-size: 10.5px; line-height: 19px; color: var(--ink); }
+/* The no-result message holds the card row's height, so a search never shortens the page (QA BUG-EXP-006). */
+.plants__empty { min-height: 166px; margin: 16px auto 0; font-size: 14px; line-height: 1.4; color: var(--body); }
+@media (min-width: 768px) {
+  .plants__scroller { gap: 14.08px; height: 214px; margin-top: 24px; }
+  .plants__empty { min-height: 214px; margin-top: 24px; }
+  .plant-card { width: 333px; gap: 9.856px; padding: 18.303px 19.711px; border-width: 1.408px; border-radius: 18.303px; }
+  .plant-card__code { padding: 4.224px 8.448px; border-width: 1.408px; border-radius: 8.448px; font-size: 13.376px; letter-spacing: .8025px; }
+  .plant-card__addr { height: 73.83px; margin-bottom: 11.17px; font-size: 12px; line-height: 18.458px; -webkit-line-clamp: 4; }
+  .plant-card__lic { gap: 8.448px; padding-top: 9.856px; border-top-width: 1.408px; }
+  .plant-card__lic-label { font-family: var(--headline); font-weight: 300; font-size: 10.56px; letter-spacing: 1.1616px; }
+  .plant-card__lic-no { font-size: 14.783px; line-height: 26.751px; }
+}
+
+/* ---- Explore (505:4866 mobile / 505:4458 desktop) ---- */
+.explore { margin-top: 16px; padding-bottom: 16px; }
+.explore__grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 16px; }
+.tile { position: relative; display: block; height: 110px; overflow: hidden; border-radius: 16px; color: #fff; text-decoration: none; isolation: isolate; }
+.tile img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .4s ease; }
+.tile::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, transparent, rgba(0, 0, 0, .6) 71.758%, #000 105.27%); }
+.tile--locally::after { background: linear-gradient(180deg, transparent 34.782%, rgba(0, 0, 0, .53) 87.084%, #000 114.77%); }
+.tile__title { position: absolute; z-index: 1; left: 13px; right: 13px; bottom: 11px; font-family: var(--text); font-weight: 600; font-size: 14px;
+  line-height: 17.7px; letter-spacing: -.3px; }
+.tile:hover img { transform: scale(1.03); }
+@media (min-width: 768px) {
+  .explore { margin-top: 24px; padding-top: 24px; padding-bottom: 32px; }
+  .explore__grid { gap: 16px; margin-top: 20.139px; }
+  .tile { height: 201px; border-radius: 24px; }
+  .tile__title { top: 161.633px; bottom: auto; left: 16.363px; font-weight: 700; font-size: 20px; line-height: 22.279px; letter-spacing: -.3776px; }
+}
+
+/* ---- Brand Trail (CQCC-83). Mobile frame 519:7261, desktop 505:4966. ---- */
+/* Short pages (tall phones): the spare height goes above the trail, so the trail and the footer end the screen together
+   (QA BUG-EXP-006, Ankit's option A). */
+.page-mfg main { display: flex; flex-direction: column; }
+.page-mfg .explore { margin-bottom: auto; } /* not on .trail: it keeps its own 32 px top margin on desktop */
+.trail { --c: 37px; --name: 25.43px; --name-lh: 30px; --gap: 14.5px; --item: 24px; --row1: 25px; --row2: 85px;
+  position: relative; height: 155px; overflow-x: clip; }
+@media (min-width: 768px) {
+  .trail { --c: 76.594px; --name: 53.026px; --name-lh: 62.571px; --gap: 44px; --item: 60px; --row1: 28.96px; --row2: 154.33px;
+    height: 279px; margin-top: 32px; }
+}
+.trail__row { position: absolute; left: 0; right: 0; top: var(--row1); height: var(--c); overflow-x: clip; }
+.trail__row[data-row="1"] { top: var(--row2); }
+.trail__track { display: flex; align-items: center; height: 100%; width: max-content; will-change: transform;
+  animation: trail-rtl var(--loop, 25s) linear infinite; }
+.trail__row[data-row="0"] .trail__track { animation-name: trail-ltr; }
+@keyframes trail-rtl { from { transform: translate3d(0, 0, 0); } to { transform: translate3d(calc(-1 * var(--set, 50%)), 0, 0); } }
+@keyframes trail-ltr { from { transform: translate3d(calc(-1 * var(--set, 50%)), 0, 0); } to { transform: translate3d(0, 0, 0); } }
+@media (hover: hover) and (pointer: fine) {
+  .trail:hover .trail__track { animation-play-state: paused; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .trail .trail__row .trail__track { animation: none; }
+  .trail__row { overflow-x: auto; overflow-y: visible; }
+}
+
+.brand { position: relative; display: flex; align-items: center; gap: var(--gap); margin-right: var(--item);
+  color: #d6d6d6; text-decoration: none; cursor: pointer; }
+.brand__mark { position: relative; flex: none; width: var(--c); height: var(--c); }
+.brand__circle { position: absolute; inset: 0; border-radius: 50%; background: #e5f1f8; }
+/* The bottle stands in the circle: cut by the circle's lower arc, free above its centre line. */
+.brand__bottle { --r: calc(var(--c) / 2); position: absolute; left: calc(var(--c) * -.4); right: calc(var(--c) * -.4); bottom: 0;
+  height: calc(var(--c) * 2.2);
+  -webkit-mask: linear-gradient(#000, #000) top / 100% calc(100% - var(--r)) no-repeat,
+    radial-gradient(circle var(--r) at 50% calc(100% - var(--r)), #000 98%, transparent 100%);
+  mask: linear-gradient(#000, #000) top / 100% calc(100% - var(--r)) no-repeat,
+    radial-gradient(circle var(--r) at 50% calc(100% - var(--r)), #000 98%, transparent 100%);
+  pointer-events: none; } /* its box reaches up over the other row: hovering there must not pick this brand */
+.brand__bottle img { position: absolute; left: 50%; bottom: calc(var(--c) * -.16); height: calc(var(--c) * 1.54); width: auto; max-width: none;
+  transform: translateX(-50%) rotate(var(--tilt, 0deg)); transform-origin: 50% 70%; transition: transform .35s cubic-bezier(.2, .8, .2, 1); }
+.brand__cta { position: absolute; left: 50%; top: calc(var(--c) * .23); z-index: 2; padding: calc(var(--c) * .08) calc(var(--c) * .18);
+  border-radius: 999px; background: var(--ink); color: #fff; font-family: var(--text); font-weight: 700; font-size: max(10px, calc(var(--c) * .156));
+  letter-spacing: 1px; text-transform: uppercase; opacity: 0; transform: translate(-50%, 6px); transition: opacity .2s, transform .2s; pointer-events: none; }
+.brand__name { font-family: var(--headline); font-weight: 700; font-size: var(--name); line-height: var(--name-lh);
+  letter-spacing: -.02em; white-space: nowrap; transition: color .2s; }
+.brand__name sup { margin-left: .04em; font-size: .5em; font-weight: 400; vertical-align: .55em; line-height: 0; opacity: .9; }
+@media (hover: hover) and (pointer: fine) {
+  .brand:hover .brand__name, .brand:focus-visible .brand__name { color: var(--brand, var(--ink)); }
+  .brand:hover .brand__bottle img, .brand:focus-visible .brand__bottle img {
+    transform: translateX(-50%) translateY(calc(var(--c) * -.18)) rotate(calc(var(--tilt, 0deg) * 1.6)) scale(1.14); }
+  .brand:hover .brand__cta, .brand:focus-visible .brand__cta { opacity: 1; transform: translate(-50%, 0); }
+}
+
+/* ---- View table dialog (505:4642 mobile / 505:4551 desktop) ---- */
+.table-dialog { width: 370px; max-width: calc(100% - 32px); max-height: calc(100% - 80px); margin: 40px auto auto; padding: 0; border: 0;
+  border-radius: 16px; background: #fff; overflow: visible; }
+.table-dialog::backdrop { background: rgba(0, 0, 0, .8); }
+.table-dialog[open] { display: flex; flex-direction: column; }
+.table-dialog__scroll:focus { outline: none; }
+.table-dialog__scroll { overflow: auto; border-radius: inherit; max-height: calc(100vh - 80px); max-height: calc(100dvh - 80px);
+  scrollbar-width: none; } /* no scrollbar, as in Figma 505:4551 (Windows draws a permanent one — QA BUG-VW-002); wheel/touch/keys still scroll */
+.table-dialog__scroll::-webkit-scrollbar { display: none; }
+.table-dialog__close { position: absolute; right: 13px; top: -32.14px; z-index: 3; display: block; width: 24px; height: 24px;
+  padding: 0; border: 0; background: transparent; cursor: pointer; }
+.table-dialog__close img { width: 24px; height: 24px; }
+.plant-table { width: 100%; border-collapse: collapse; table-layout: fixed; }
+.plant-table thead th { position: sticky; top: 0; z-index: 1; height: 28.39px; padding: 9px 6px; background: var(--red); color: #fff; text-align: left;
+  vertical-align: bottom; font-family: var(--text); font-weight: 600; font-size: 8px; line-height: 10.4px; letter-spacing: .8px; text-transform: uppercase;
+  white-space: nowrap; }
+.plant-table th:nth-child(1) { width: 48px; padding-left: 12px; }
+.plant-table th:nth-child(2) { width: auto; } /* 226 px at the 402 Figma width; narrower phones take it from here */
+.plant-table th:nth-child(3) { width: 96px; padding-right: 12px; text-align: right; }
+.plant-table td { padding: 10px 6px; vertical-align: top; border: 1px solid var(--line); }
+.plant-table td:nth-child(1) { padding-left: 12px; }
+.plant-table td:nth-child(3) { padding-right: 12px; text-align: right; }
+.plant-table tbody tr:nth-child(even) td { background: var(--row-alt); }
+.plant-table__code { font-family: var(--text); font-weight: 600; font-size: 9.5px; line-height: normal; letter-spacing: .475px; color: var(--red-text); }
+.plant-table__addr { font-family: var(--text); font-size: 9px; line-height: 13.3px; color: var(--muted-2); }
+.plant-table__lic { font-family: var(--mono); font-size: 9.5px; line-height: normal; color: var(--ink); }
+.btn-copy { display: none; }
+.m-only { display: inline; } .d-only { display: none; }
+@media (min-width: 768px) {
+  .table-dialog { width: 885.72px; max-width: calc(100% - 48px); max-height: calc(100% - 76px); margin: auto; border-radius: 24px; }
+  .table-dialog::backdrop { background: rgba(0, 0, 0, .5); }
+  .table-dialog__scroll { max-height: calc(100vh - 76px); max-height: calc(100dvh - 76px); }
+  .table-dialog__close { top: 16.31px; right: 16.6px; }
+  /* Headings wrap like Figma's ‘Plant / code’ box (505:4557: 61 × 26, two 13 px lines, bottom-aligned) — QA BUG-VW-001. */
+  .plant-table thead th { height: 60px; padding: 16px 20px; font-family: var(--headline); font-weight: 700; font-size: 11px; line-height: 13px; letter-spacing: 1.43px;
+    white-space: normal; }
+  .plant-table th:nth-child(1) { width: 100.625px; padding-left: 20px; }
+  /* Address takes what is left, so the licence heading keeps its 288 px below the 886 px dialog (Figma 1280: 100.6 / 497.1 / 288). */
+  .plant-table th:nth-child(2) { width: auto; }
+  .plant-table th:nth-child(3) { width: 288px; padding-right: 60px; text-align: left; }
+  .plant-table td { padding: 18px 20px; border: 0; border-top: 1px solid var(--line); }
+  .plant-table td:nth-child(1) { padding-left: 20px; }
+  .plant-table td:nth-child(3) { padding-right: 20px; text-align: left; }
+  .plant-table__code { display: inline-block; padding: 5px 10px; font-size: 13px; letter-spacing: 1.04px; }
+  .plant-table__addr { font-size: 14.5px; line-height: 22.475px; color: var(--body); }
+  .plant-table__lic { display: block; font-family: var(--lato); font-size: 14.5px; letter-spacing: .29px; }
+  .btn-copy { display: inline-block; margin-top: 10.9px; padding: 5px 11px; border: 1px solid var(--line-strong); border-radius: 999px; background: #fff;
+    cursor: pointer; font-family: var(--mono); font-size: 10.5px; line-height: normal; letter-spacing: .84px; text-transform: uppercase; color: var(--muted); }
+  .btn-copy:hover { border-color: var(--ink); color: var(--ink); }
+  .btn-copy.is-done { border-color: var(--red-text); color: var(--red-text); }
+  .m-only { display: none; } .d-only { display: inline; }
+}

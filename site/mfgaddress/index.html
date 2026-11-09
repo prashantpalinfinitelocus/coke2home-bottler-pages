@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Manufacturer details | The Coca‑Cola Company</title>
+  <meta name="description" content="Where the drink in your hand was made: bottling plant codes, addresses and FSSAI licence numbers.">
+  <meta name="robots" content="noindex">
+  <link rel="preload" href="shared/fonts/TCCC-UnityHeadline-Bold.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="shared/base.css?v=__VERSION__">
+  <link rel="stylesheet" href="css/mfgaddress.css?v=__VERSION__">
+  <script src="js/mfgaddress.js?v=__VERSION__" defer></script>
+</head>
+<body class="page-mfg">
+  <header class="site-header">
+    <div class="site-header__inner">
+      <img class="site-header__logo" src="shared/img/tccc-logo.svg" width="125" height="20" alt="The Coca‑Cola Company">
+    </div>
+  </header>
+
+  <main>
+    <section class="banner" aria-labelledby="banner-title">
+      <img class="banner__art" src="shared/img/hero-bottles.webp" width="960" height="480" alt="" fetchpriority="high">
+      <div class="wrap banner__inner">
+        <div class="banner__lead">
+          <img class="banner__thumb" src="shared/img/hero-bottles.webp" width="55" height="54" alt="">
+          <div class="banner__copy">
+            <h1 class="banner__title" id="banner-title">The drink in your hand was made here.</h1>
+            <p class="pill-badge"><img src="shared/img/icon-check.svg" width="19" height="19" alt="">Authorised bottler of The Coca‑Cola Company</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="plants" aria-labelledby="plants-title">
+      <div class="wrap plants__head">
+        <div>
+          <p class="eyebrow">Manufacturer details</p>
+          <h2 class="section-title" id="plants-title">Our Bottling Plants</h2>
+        </div>
+        <div class="plants__tools">
+          <form class="search" role="search" id="plant-search">
+            <img src="img/icon-search.svg" width="16" height="16" alt="">
+            <label class="visually-hidden" for="plant-q">Search by plant code (first three characters of the batch number on your can)</label>
+            <input id="plant-q" name="q" type="search" placeholder="Search" autocomplete="off" autocapitalize="characters" spellcheck="false" enterkeyhint="search">
+          </form>
+          <button class="btn-dark" type="button" id="view-all" aria-haspopup="dialog">View all</button>
+        </div>
+      </div>
+      <div class="plants__scroller" id="plant-list" tabindex="0" aria-label="Bottling plants" aria-live="polite"></div>
+      <p class="wrap plants__empty" id="plant-empty" hidden></p>
+      <noscript><p class="wrap">Please enable JavaScript to see the bottling plant list.</p></noscript>
+    </section>
+
+    <section class="explore wrap" aria-labelledby="explore-title">
+      <h2 class="section-title" id="explore-title">Explore</h2>
+      <div class="explore__grid">
+        <a class="tile" href="../experiences/">
+          <img src="img/explore-promotions.webp" width="1104" height="402" alt="" loading="lazy">
+          <span class="tile__title">Promotions &amp; Experiences</span>
+        </a>
+        <a class="tile tile--locally" href="https://www.youtube.com/playlist?list=PLXSGSlneuyeEyLEDCbbYUOBZmm1lGavoB" target="_blank" rel="noopener">
+          <img src="img/explore-locally-yours.webp" width="1104" height="402" alt="" loading="lazy">
+          <span class="tile__title">Locally Yours<span class="visually-hidden"> (opens YouTube in a new tab)</span></span>
+        </a>
+      </div>
+    </section>
+
+    <section class="trail" aria-label="Our brands">
+      <div class="trail__row" data-row="0"><div class="trail__track"></div></div>
+      <div class="trail__row" data-row="1"><div class="trail__track"></div></div>
+    </section>
+    <section class="brand-info wrap" aria-label="Product information">
+      <div class="brand-info__group">
+        <img class="brand-info__veg" src="shared/img/veg-mark.png" width="12" height="14" alt="Vegetarian">
+        <div class="brand-info__text brand-info__text--lead">
+          <p>COCA-COLA, THUMS UP, SPRITE, FANTA:  CARBONATED WATER.</p>
+          <p>LIMCA: CARBONATED WATER. ADDED LIME AND LEMON FLAVORS. 'LIME AND LEMONI' IS A CREATIVE EXPRESSION USED FOR LIMCA.</p>
+          <p>MAAZA: READY TO SERVE FRUIT DRINK. MAAZA MANGO CONTAINS BLEND OF MANGO PULP INCLUDING ALPHONSO.</p>
+          <p>MINUTE MAID PULPY ORANGE: READY TO SERVE FRUIT DRINK. CONTAINS ORANGE JUICE AND ORANGE PULP.</p>
+          <p>RIMZIM: CARBONATED FRUIT BEVERAGE. CONTAINS FLAVOURS OF JEERA AND OTHER SPICES.</p>
+          <p>KINLEY: PACKAGED DRINKING WATER. KINLEY FOLLOWS 10-STEP PURIFICATION WITH VARIOUS STAGES OF FILTRATION, DISINFECTION AND MINERALIZATION.</p>
+          <p>CHARGED: CAFFEINATED BEVERAGE. NOT RECOMMENDED FOR CHILDREN, PREGNANT OR LACTATING WOMEN, PERSONS SENSITIVE TO CAFFEINE. CONSUME NOT MORE THAN 500ml PER DAY.</p>
+          <p>TRADEMARK OWNER: THE COCA-COLA COMPANY.</p>
+        </div>
+      </div>
+      <div class="brand-info__group">
+        <img class="brand-info__veg" src="shared/img/veg-mark.png" width="12" height="14" alt="Vegetarian">
+        <div class="brand-info__text">
+          <p>SCHWEPPES: CARBONATED WATER. TRADEMARK OWNER: EUROPEAN REFRESHMENTS UNLIMITED COMPANY.</p>
+          <p>SMARTWATER: PACKAGED DRINKING WATER. GLACEAU SMARTWATER IS ONLY A BRAND NAME OR TRADEMARK AND DOES NOT REPRESENT ITS TRUE NATURE. TRADEMARK OWNER: ENERGY BRAND INC.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <img class="site-footer__wave" src="shared/img/wave.svg" width="1280" height="21" alt="">
+    <div class="wrap site-footer__inner">
+      <div class="site-footer__row">
+        <ul class="site-footer__links">
+          <li><a href="https://www.coca-cola.com/in/en/legal/terms-of-service" target="_blank" rel="noopener">Terms of use</a></li>
+          <li><a href="https://datatrust.coca-cola.com/xg/en#global-privacy-notices" target="_blank" rel="noopener">Privacy Policy</a></li>
+        </ul>
+      </div>
+      <p class="site-footer__legal">© 2026 The Coca‑Cola Company.</p>
+    </div>
+  </footer>
+
+  <dialog class="table-dialog" id="plant-dialog" aria-labelledby="plant-dialog-title">
+    <h2 class="visually-hidden" id="plant-dialog-title">All bottling plants</h2>
+    <button class="table-dialog__close" type="button" id="plant-dialog-close" aria-label="Close">
+      <img src="img/icon-close.svg" width="24" height="24" alt="">
+    </button>
+    <div class="table-dialog__scroll" tabindex="-1" autofocus>
+      <table class="plant-table">
+        <thead>
+          <tr>
+            <th scope="col"><span class="d-only">Plant code</span><span class="m-only">Code</span></th>
+            <th scope="col"><span class="d-only">Address</span><span class="m-only">Plant &amp; address</span></th>
+            <th scope="col"><span class="d-only">FSSAI licence no.</span><span class="m-only">FSSAI licence</span></th>
+          </tr>
+        </thead>
+        <tbody id="plant-rows"></tbody>
+      </table>
+    </div>
+  </dialog>
+  <p class="visually-hidden" id="copy-status" role="status" aria-live="polite"></p>
+</body>
+</html>

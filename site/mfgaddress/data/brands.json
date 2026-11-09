@@ -1,0 +1,19 @@
+{
+  "source": "CQCC-83 (order and URLs from the Coca-Cola India sitemap). 'color' = hover highlight, our pick — not in the ticket.",
+  "rows": 2,
+  "secondsPerLoop": 25,
+  "brands": [
+    { "name": "Coca-Cola", "slug": "coca-cola", "color": "#e4002b" },
+    { "name": "Thums Up", "slug": "thums-up", "color": "#1d3c8f" },
+    { "name": "Sprite", "slug": "sprite", "color": "#00a650" },
+    { "name": "Fanta", "slug": "fanta", "color": "#f68b1f" },
+    { "name": "Limca", "slug": "limca", "color": "#6cb33f" },
+    { "name": "Kinley", "slug": "kinley", "color": "#0067b1" },
+    { "name": "Smartwater", "slug": "smartwater", "color": "#0098d8" },
+    { "name": "Maaza", "slug": "maaza", "color": "#e8501c" },
+    { "name": "Minute Maid", "slug": "minute-maid", "color": "#f08a00" },
+    { "name": "Schweppes", "slug": "schweppes", "color": "#b88a00" },
+    { "name": "Charged", "slug": "charged-by-thums-up", "color": "#d6001c" },
+    { "name": "Rimzim", "slug": "rimzim", "color": "#5a9e1f" }
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "note": "Links exactly as supplied by Ankit, 29 Oct 2026; Sprite Joke + Thunder Zone UTM links 3 Nov 2026. Images = the card artwork from Figma 'Campaign page V1' (722:6725) with each promotion's disclaimer. Order = desktop design; mobileOrder = the mobile frame (543:7992).",
+  "promos": [
+    {
+      "brand": "Sprite",
+      "name": "Spicy Promo",
+      "img": "img/promo-sprite-spicy.webp",
+      "url": "https://api.whatsapp.com/send?phone=919910223774&text=I%E2%80%99m%20here%20for%20Sprite%C2%AE%20Spicy%20Challenge.%0A%0ABy%20pressing%20%E2%80%98Send%E2%80%99%20on%20this%20message%2C%20I%20consent%20to%20sharing%20my%20Mobile%20Number%20and%20Display%20Name%20with%20Sprite%C2%AE",
+      "mobileOrder": 4
+    },
+    {
+      "brand": "Maaza",
+      "name": "Play Pack",
+      "img": "img/promo-maaza-play-pack.webp",
+      "url": "https://api.whatsapp.com/send?phone=919958763943&text=I%20am%20here%20for%20Maaza%C2%AE%EF%B8%8F%20Play%20Pack!%0A%0ABy%20pressing%20%E2%80%9CSEND%22%20here%2C%20I%20consent%20to%20sharing%20my%20mobile%20number%20and%20display%20name%20with%20Maaza%C2%AE%EF%B8%8F&utm_source=whatsapp_o&utm_medium=qr-pack&utm_campaign=IN26B5301076&utm_content=chat",
+      "mobileOrder": 2
+    },
+    {
+      "brand": "Sprite",
+      "name": "Joke In A Bottle",
+      "img": "img/promo-sprite-joke.webp",
+      "url": "https://sprite-joke-in-a-bottle.coke2home.com/?utm_source=web_o&utm_medium=OWeb&utm_campaign=&utm_term=BottlerQRXPPage&utm_content=image",
+      "mobileOrder": 3
+    },
+    {
+      "brand": "Coca-Cola",
+      "name": "Half Time Surprise",
+      "img": "img/promo-halftime.webp",
+      "url": "https://gemini.google.com/share/038445616d01",
+      "mobileOrder": 5
+    },
+    {
+      "brand": "Thums Up",
+      "name": "Thunder Zone",
+      "img": "img/promo-thums-up.webp",
+      "url": "https://thunder-zone.coke2home.com/?utm_source=web_o&utm_medium=OWeb&utm_campaign=&utm_term=BottlerQRXPPage&utm_content=image",
+      "mobileOrder": 1
+    },
+    {
+      "brand": "Kinley",
+      "name": "Paytm Promo",
+      "img": "img/promo-kinley-paytm.webp",
+      "url": "https://wa.me/918800898324?text=I%E2%80%99m%20here%20for%20Kinley%C2%AE%20Paytm%202026%20Promotion.%20By%20pressing%20%E2%80%98Send%E2%80%99%20on%20this%20message%2C%20I%20consent%20to%20sharing%20my%20mobile%20number%2C%20and%20display%20name%2C%20with%20Coca-Cola%20India%20Pvt%20Ltd",
+      "mobileOrder": 6
+    }
+  ]
+}

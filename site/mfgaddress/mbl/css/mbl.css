@@ -1,0 +1,369 @@
+/* Moon Beverages (MBL) bottler page — QA-approved build (moon-beverages.zip, 5 Nov 2026), hosted at /mfgaddress/mbl/.
+   Changes for hosting: CSS/JS moved out of the HTML (the folder's CSP allows no inline code); the Google Fonts it loaded
+   are self-hosted (same files: Lato 400/700/900 here, DM Mono + Figtree = ../shared/fonts); TCCC Unity / Lato2 from ../shared. */
+@font-face { font-family: "Lato"; src: url("../fonts/Lato-400.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Lato"; src: url("../fonts/Lato-700.woff2") format("woff2"); font-weight: 700; font-display: swap; }
+@font-face { font-family: "Lato"; src: url("../fonts/Lato-900.woff2") format("woff2"); font-weight: 900; font-display: swap; }
+@font-face { font-family: "Figtree"; src: url("../../shared/fonts/Figtree-400.woff2") format("woff2"); font-weight: 300 900; font-display: swap; }
+@font-face { font-family: "DM Mono"; src: url("../../shared/fonts/DMMono-400.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "DM Mono"; src: url("../../shared/fonts/DMMono-500.woff2") format("woff2"); font-weight: 500; font-display: swap; }
+:root {
+  color-scheme: light;
+  --ink: #141113;
+  --ink-2: #43393b;
+  --muted: #776b6d;
+  --muted-2: #7b6f71;
+  --line: #e6dedb;
+  --line-2: #d3c8c4;
+  --sand: #f7f3f1;
+  --red: #f40009;
+  --red-ink: #d40008;
+  --maroon: #2a0206;
+  --white: #ffffff;
+  --page: #ffffff;
+  /* As test.coke2home.com/mfgaddress: a 1120px content column (80px gutters at the 1280 design), centred on wider screens.
+     --side is resolved where it is used, so 100% is that element's full-width container. */
+  --gutter: clamp(24px, 6.25vw, 80px);
+  --content: 1120px;
+  --side: max(var(--gutter), calc((100% - var(--content)) / 2));
+  --f-lato: "Lato", "Helvetica Neue", Arial, sans-serif;
+  --f-fig: "Figtree", "Helvetica Neue", Arial, sans-serif;
+  --f-mono: "DM Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+  box-sizing: border-box;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+*, *::before, *::after { box-sizing: inherit; }
+html { scroll-padding-top: env(safe-area-inset-top, 0px); -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--page); color: var(--ink); font-family: var(--f-lato); overflow-x: hidden;
+  /* Short pages (tall phones): the spare height goes above the trail, so the trail and the footer end the screen together */
+  display: flex; flex-direction: column; min-height: 100vh; min-height: 100dvh; }
+body > main { flex: 1 0 auto; display: flex; flex-direction: column; }
+img { max-width: 100%; display: block; }
+a { color: inherit; text-decoration: none; }
+button { font: inherit; color: inherit; cursor: pointer; }
+:focus-visible { outline: 2px solid var(--red); outline-offset: 2px; }
+.visually-hidden { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* ---------- Placeholders (removed automatically once an asset is set) ---------- */
+.ph {
+  display: flex; align-items: center; justify-content: center; text-align: center;
+  background: repeating-linear-gradient(135deg, #efe9e6 0 8px, #f7f3f1 8px 16px);
+  border: 1px dashed #c9bdb9; color: #8a7d7f;
+  font: 500 10px/1.3 var(--f-mono); letter-spacing: .04em; padding: 2px 4px; overflow: hidden;
+}
+.ph > span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+.logo-tccc.ph, .hero-thumb.ph { font-size: 8px; }
+.ph.quiet { background: none; border: 0; }
+.ph.quiet > span { display: none; }
+
+/* ---------- Header ---------- */
+.site-header { border-bottom: 1px solid var(--line); padding: 8px 0; background: var(--white); }
+.site-header .inner { max-width: 1280px; height: 64px; margin: 0 auto; padding: 10px 60px; display: flex; align-items: center; } /* the 1280 frame stays centred */
+.logos { display: flex; align-items: center; gap: 12px; }
+.logo-tccc { width: 125px; height: 20px; }
+.logo-divider { width: 1.5px; height: 16.6px; background: var(--line-2); }
+.logo-moon { width: 84.9px; height: 32px; object-fit: contain; }
+
+/* ---------- Hero strip ---------- */
+.hero { position: relative; height: 94px; background: #c50d19; overflow: hidden; color: var(--white); }
+.hero-bg { position: absolute; right: max(-1px, calc(50% - 641px)); top: -108px; width: 565px; height: 282px; object-fit: cover; } /* pinned to the centred 1280 frame */
+.hero-shade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(20,2,5,.74) 0%, rgba(20,2,5,.48) 46%, rgba(20,2,5,.72) 100%); }
+.hero .inner { position: relative; height: 100%; padding: 0 var(--side); display: flex; align-items: center; gap: 24px; }
+.hero-thumb { width: 54.9px; height: 54px; border-radius: 8px; object-fit: cover; flex-shrink: 0; }
+.hero-copy { display: contents; }
+.hero h1 { margin: 0 auto 0 0; font: 700 26.985px/38.791px "Unity Headline", var(--f-fig); letter-spacing: -1.0119px; }
+.badge {
+  display: inline-flex; align-items: center; gap: 9.6px; flex-shrink: 0; margin: 0;
+  padding: 8.5px 15px 8.5px 10.6px; border-radius: 999px;
+  background: rgba(118,118,118,.14); border: 1px solid rgba(255,255,255,.4);
+  font: 700 16.866px/20.638px "Unity Headline", var(--f-fig);
+}
+.badge-icon { width: 19.2px; height: 19.2px; flex-shrink: 0; }
+
+/* ---------- Plants ---------- */
+.plants { padding-top: 24px; }
+.plants-head { padding: 0 var(--side); display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.eyebrow { margin: 0 0 4px; font: 400 11.5px/18.4px var(--f-lato); letter-spacing: 1.61px; text-transform: uppercase; color: var(--muted); }
+.section-title { margin: 0; font: 800 28.537px/normal var(--f-lato); letter-spacing: -.4994px; color: var(--ink); }
+/* Search + View all: same UI as test.coke2home.com/mfgaddress (desktop here, phones in the mobile block) */
+@font-face { font-family: "Unity Headline"; src: url("../../shared/fonts/TCCC-UnityHeadline-Regular.woff2") format("woff2"); font-weight: 300; font-display: swap; }
+@font-face { font-family: "Lato"; src: url("../../shared/fonts/Lato2-Medium.woff2") format("woff2"); font-weight: 500; font-display: swap; } /* not on Google Fonts */
+@font-face { font-family: "Lato"; src: url("../../shared/fonts/Lato2-Heavy.woff2") format("woff2"); font-weight: 800; font-display: swap; } /* not on Google Fonts */
+.plants-tools { display: flex; align-items: center; gap: 8px; }
+.search {
+  position: relative; display: flex; align-items: center; gap: 8px; width: 140px; height: 36px; margin: 0; padding: 0 18px 0 9px;
+  border: 1px solid var(--line-2); border-radius: 999px; background: var(--white); transition: width .2s ease, border-color .2s;
+}
+.search:focus-within { width: 220px; border-color: var(--ink); box-shadow: 0 0 0 2px rgba(244, 0, 9, .35); }
+.search img { flex: none; width: 16px; height: 16px; }
+.search input {
+  width: 100%; height: 100%; min-width: 0; border: 0; outline: 0; padding: 0; background: transparent;
+  font-family: "Unity Headline", var(--f-lato); font-weight: 300; font-size: 12px; color: var(--ink); text-transform: uppercase;
+}
+.search input::placeholder { font-family: "Unity Headline", var(--f-lato); font-weight: 300; font-size: 12px; color: var(--ink); text-transform: none; opacity: 1; }
+.search input::-webkit-search-cancel-button { -webkit-appearance: none; }
+.btn-dark {
+  height: 36px; padding: 0 19.619px; border: 0; border-radius: 1782px; background: var(--ink); color: var(--white);
+  font-family: "Unity Text", var(--f-lato); font-weight: 600; font-size: 12px; line-height: normal; letter-spacing: 1.516px;
+  text-transform: uppercase; white-space: nowrap;
+}
+.btn-dark:hover { background: #3a3335; }
+
+/* The row scrolls inside the content column: it starts and ends where the heading / VIEW ALL do and clips at both
+   edges, so partly visible cards hint at scrolling on both sides (same as test.coke2home.com/mfgaddress). */
+.cards {
+  display: flex; gap: 14px; margin: 0 var(--side); padding: 24px 0; overflow-x: auto; overscroll-behavior-x: contain;
+  scrollbar-width: none; /* swipe/trackpad scroll, no visible scrollbar */
+}
+.cards::-webkit-scrollbar { display: none; }
+.card {
+  flex: 0 0 333px; min-height: 214px; scroll-snap-align: start;
+  display: flex; flex-direction: column; gap: 9.9px; padding: 18.3px 19.7px;
+  background: var(--white); border: 1.4px solid var(--line); border-radius: 18.3px;
+}
+.card-top { display: flex; align-items: flex-start; gap: 11.3px; }
+.card-id { flex: 1; min-width: 0; }
+.card-name { margin: 0; font: 700 16px/21.1px var(--f-lato); letter-spacing: -.26px; color: var(--ink); }
+.card-state { margin: 2.8px 0 0; font: 400 9.5px/1.4 var(--f-mono); letter-spacing: 1.06px; text-transform: uppercase; color: var(--muted-2); }
+.code-badge {
+  flex-shrink: 0; padding: 4.2px 8.4px; border-radius: 8.4px;
+  background: rgba(244,0,9,.1); border: 1.4px solid rgba(244,0,9,.28);
+  font: 500 13.4px/1.2 var(--f-mono); letter-spacing: .8px; color: var(--red-ink);
+}
+.card-addr { flex: 1; margin: 0; font: 400 12px/18.46px var(--f-lato); color: var(--ink-2); }
+.card-foot { display: flex; align-items: center; gap: 8.4px; padding-top: 9.9px; border-top: 1.4px solid var(--line); }
+.card-foot .lbl { font: 400 10.56px var(--f-mono); letter-spacing: 1.16px; text-transform: uppercase; color: var(--muted-2); white-space: nowrap; }
+.card-foot .num { margin-left: auto; font: 400 14.8px var(--f-mono); color: var(--ink); white-space: nowrap; }
+/* The no-result message holds the card row's height (24 + 214 + 24), so typing in the search never shortens the page:
+   on phones a shorter page made the browser pull the scroll back and the search field jumped down. */
+.empty { min-height: 262px; padding: 24px var(--side) 40px; margin: 0; font: 400 14px/1.4 "Unity Text", var(--f-lato); color: var(--ink-2); }
+.empty[hidden] { display: none; }
+.cards[hidden], .card[hidden] { display: none; }
+
+/* ---------- Explore ---------- */
+.explore { padding: 24px var(--side) 32px; margin-bottom: auto; }
+.explore .section-title { margin-bottom: 20px; }
+.explore-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.explore-card { position: relative; display: block; height: 201px; border-radius: 24px; overflow: hidden; background: #2b2426; }
+.explore-card .media { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.explore-card::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,0) 35%, rgba(0,0,0,.55) 78%, #000 110%); pointer-events: none; }
+.explore-card span.label { position: absolute; z-index: 1; left: 16.363px; right: 16.4px; bottom: 16px; font: 700 20px/22.279px "Unity Text", var(--f-lato); letter-spacing: -.3776px; color: var(--white); }
+.explore-card:hover .media { transform: scale(1.03); }
+.explore-card .media { transition: transform .4s ease; }
+
+/* ---------- Brand trail (same build as test.coke2home.com/mfgaddress) ---------- */
+@font-face { font-family: "Unity Headline"; src: url("../../shared/fonts/TCCC-UnityHeadline-Bold.woff2") format("woff2"); font-weight: 700; font-display: swap; }
+@font-face { font-family: "Unity Text"; src: url("../../shared/fonts/TCCC-UnityText-Regular.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Unity Text"; src: url("../../shared/fonts/TCCC-UnityText-Bold.woff2") format("woff2"); font-weight: 500 700; font-display: swap; }
+/* --c = circle size; --set (set by JS) = width of one brand set, so each row moves exactly one set per 25s */
+.trail { --c: 76.594px; --name: 53.026px; --name-lh: 62.571px; --gap: 44px; --item: 60px; --row1: 28.96px; --row2: 154.33px;
+  position: relative; height: 279px; margin-top: 32px; overflow-x: clip; }
+.trail__row { position: absolute; left: 0; right: 0; top: var(--row1); height: var(--c); overflow-x: clip; }
+.trail__row[data-row="1"] { top: var(--row2); }
+.trail__track { display: flex; align-items: center; height: 100%; width: max-content; will-change: transform;
+  animation: trail-rtl 25s linear infinite; }
+.trail__row[data-row="0"] .trail__track { animation-name: trail-ltr; }
+@keyframes trail-rtl { from { transform: translate3d(0, 0, 0); } to { transform: translate3d(calc(-1 * var(--set, 50%)), 0, 0); } }
+@keyframes trail-ltr { from { transform: translate3d(calc(-1 * var(--set, 50%)), 0, 0); } to { transform: translate3d(0, 0, 0); } }
+@media (hover: hover) and (pointer: fine) {
+  .trail:hover .trail__track { animation-play-state: paused; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .trail .trail__row .trail__track { animation: none; }
+  .trail__row { overflow-x: auto; overflow-y: visible; }
+}
+
+.brand { position: relative; display: flex; align-items: center; gap: var(--gap); margin-right: var(--item);
+  color: #d6d6d6; text-decoration: none; cursor: pointer; }
+.brand__mark { position: relative; flex: none; width: var(--c); height: var(--c); }
+.brand__circle { position: absolute; inset: 0; border-radius: 50%; background: #e5f1f8; }
+/* The bottle stands in the circle: cut by the circle's lower arc, free above its centre line. */
+.brand__bottle { --r: calc(var(--c) / 2); position: absolute; left: calc(var(--c) * -.4); right: calc(var(--c) * -.4); bottom: 0;
+  height: calc(var(--c) * 2.2);
+  -webkit-mask: linear-gradient(#000, #000) top / 100% calc(100% - var(--r)) no-repeat,
+    radial-gradient(circle var(--r) at 50% calc(100% - var(--r)), #000 98%, transparent 100%);
+  mask: linear-gradient(#000, #000) top / 100% calc(100% - var(--r)) no-repeat,
+    radial-gradient(circle var(--r) at 50% calc(100% - var(--r)), #000 98%, transparent 100%);
+  pointer-events: none; } /* its box reaches up over the other row: hovering there must not pick this brand */
+.brand__bottle img { position: absolute; left: 50%; bottom: calc(var(--c) * -.16); height: calc(var(--c) * 1.54); width: auto; max-width: none;
+  transform: translateX(-50%) rotate(var(--tilt, 0deg)); transform-origin: 50% 70%; transition: transform .35s cubic-bezier(.2, .8, .2, 1); }
+.brand__cta { position: absolute; left: 50%; top: calc(var(--c) * .23); z-index: 2; padding: calc(var(--c) * .08) calc(var(--c) * .18);
+  border-radius: 999px; background: var(--ink); color: var(--white); font-family: "Unity Text", var(--f-lato); font-weight: 700; font-size: max(10px, calc(var(--c) * .156));
+  letter-spacing: 1px; text-transform: uppercase; opacity: 0; transform: translate(-50%, 6px); transition: opacity .2s, transform .2s; pointer-events: none; }
+.brand__name { font-family: "Unity Headline", var(--f-fig); font-weight: 700; font-size: var(--name); line-height: var(--name-lh);
+  letter-spacing: -.02em; white-space: nowrap; transition: color .2s; }
+.brand__name sup { margin-left: .04em; font-size: .5em; font-weight: 400; vertical-align: .55em; line-height: 0; opacity: .9; }
+@media (hover: hover) and (pointer: fine) {
+  .brand:hover .brand__name, .brand:focus-visible .brand__name { color: var(--brand, var(--ink)); }
+  .brand:hover .brand__bottle img, .brand:focus-visible .brand__bottle img {
+    transform: translateX(-50%) translateY(calc(var(--c) * -.18)) rotate(calc(var(--tilt, 0deg) * 1.6)) scale(1.14); }
+  .brand:hover .brand__cta, .brand:focus-visible .brand__cta { opacity: 1; transform: translate(-50%, 0); }
+}
+
+/* ---------- Brand information above the footer (Bottler_-coke file, 5 Nov: MBL desktop in 561:3021, phone 561:5999) ---------- */
+.brand-info { display: flex; flex-direction: column; gap: 16px; padding: 16px var(--side); }
+.brand-info__group { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; }
+.brand-info__veg { width: 12px; height: 14px; }
+.brand-info__text { align-self: stretch; font-family: "Unity Text", var(--f-lato); font-weight: 400; font-size: 12px; line-height: 18.458px; color: var(--ink-2); }
+.brand-info__text p { margin: 0; white-space: pre-wrap; }
+@media (min-width: 768px) {
+  .brand-info { gap: 20.139px; padding: 24px var(--side) 32px; }
+}
+
+/* ---------- Footer ---------- */
+.site-footer { margin-top: 0; }
+.footer-wave { display: block; width: 100%; height: 21px; } /* same single-path wave.svg as test.coke2home.com/mfgaddress */
+/* Same sizes as test.coke2home.com/mfgaddress at every width: the text keeps 16px from the page edges,
+   so the footer is 21 + 12 + 23 + gap + legal + 16 tall on desktop and phones alike. */
+.footer-body { padding: 12px 16px 16px; display: flex; flex-direction: column; gap: 7px; }
+.footer-row { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 23px; }
+.legal-links { display: flex; align-items: center; gap: 5px; margin: 0; font: 600 10.5px/normal var(--f-fig); color: var(--ink-2); }
+.legal-links .sep { color: var(--line-2); }
+.legal-links a:hover { text-decoration: underline; }
+.copyright { margin: 0; max-width: 303.13px; font: 700 9px/13.5px var(--f-fig); color: var(--muted-2); }
+@media (min-width: 768px) {
+
+  .copyright { max-width: none; }
+}
+
+/* ---------- Modal ---------- */
+.plants-dialog {
+  padding: 0; border: 0; background: transparent; overflow: visible;
+  width: min(1120px, calc(100vw - 48px)); max-width: none; max-height: none;
+  position: fixed; inset: 0; height: fit-content; margin: auto; /* centred horizontally and vertically on every screen */
+}
+.plants-dialog::backdrop { background: rgba(0,0,0,.8); }
+.plants-dialog[open] { animation: pop .22s ease-out; }
+.plants-dialog[open]::backdrop { animation: fade .22s ease-out; }
+@keyframes pop { from { opacity: 0; transform: translateY(12px) scale(.985); } }
+@keyframes fade { from { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .plants-dialog[open], .plants-dialog[open]::backdrop { animation: none; } }
+.modal-card {
+  position: relative; background: var(--white); border: 1px solid var(--line); border-radius: 24px; overflow: hidden;
+  box-shadow: 0 1px 2px rgba(20,17,19,.05), 0 12px 32px -18px rgba(20,17,19,.28);
+}
+.modal-scroll { max-height: calc(100vh - 96px); max-height: calc(100dvh - 96px); overflow: auto; scrollbar-width: none; }
+.modal-scroll::-webkit-scrollbar { display: none; }
+.plants-table { width: 100%; border-collapse: collapse; table-layout: fixed; }
+.plants-table th:nth-child(1) { width: 9%; }
+.plants-table th:nth-child(2) { width: 21%; }
+.plants-table th:nth-child(3) { width: 44.4%; }
+.plants-table th:nth-child(4) { width: 25.6%; padding-right: 60px; } /* keeps the heading clear of the close button */
+.plants-table th {
+  position: sticky; top: 0; z-index: 1; background: var(--red); color: var(--white);
+  height: 60px; padding: 16px 20px; text-align: left; vertical-align: bottom;
+  font: 500 11px/1.25 var(--f-mono); letter-spacing: 1.43px; text-transform: uppercase;
+}
+.plants-table th .m, .plants-table .addr-inline { display: none; }
+.plants-table td { padding: 18px 20px; vertical-align: top; border-top: 1px solid var(--line); }
+.plants-table tbody tr:nth-child(even) td { background: var(--sand); }
+.t-code { display: inline-block; padding: 5px 0; font: 500 13px var(--f-mono); letter-spacing: 1.04px; color: var(--red-ink); }
+.t-name { margin: 0; font: 700 16.5px/21.45px var(--f-fig); letter-spacing: -.25px; color: var(--ink); }
+.t-state { margin: 5px 0 0; font: 400 11px var(--f-mono); letter-spacing: 1.1px; text-transform: uppercase; color: var(--muted); }
+.t-addr { margin: 0; font: 400 14.5px/22.475px var(--f-fig); color: var(--ink-2); }
+.t-num { margin: 0; font: 400 14.5px var(--f-lato); letter-spacing: .29px; color: var(--ink); }
+.copy-btn {
+  margin-top: 8px; padding: 5px 11px; border: 1px solid var(--line-2); border-radius: 999px; background: var(--white);
+  font: 400 10.5px var(--f-mono); letter-spacing: .84px; text-transform: uppercase; color: var(--muted);
+}
+.copy-btn:hover { border-color: var(--ink); color: var(--ink); }
+.copy-btn.done { border-color: var(--red-ink); color: var(--red-ink); }
+.modal-close {
+  position: absolute; z-index: 2; top: 18px; right: 20px; width: 32px; height: 32px; padding: 4px;
+  border: 0; border-radius: 50%; background: none; color: var(--white); display: grid; place-items: center;
+}
+.modal-close svg { width: 24px; height: 24px; }
+
+/* ---------- Tablet ---------- */
+@media (max-width: 1100px) {
+  .hero h1 { font-size: 22px; line-height: 1.3; }
+  .badge { font-size: 14px; }
+}
+
+/* ---------- Mobile (Figma 402px frame) ---------- */
+@media (max-width: 767px) {
+  :root { --gutter: 16px; }
+  .site-header { padding: 0; }
+  .site-header .inner { height: 61px; padding: 12px 20px; }
+  .logos { gap: 7.8px; }
+  .logo-tccc { width: 80.9px; height: 12.9px; }
+  .logo-divider { width: 1px; height: 10.7px; }
+  .logo-moon { width: 63.7px; height: 24px; }
+
+  .hero { height: auto; min-height: 104px; background: #d60013; }
+  .hero-bg { right: 0; top: -10.6px; width: 265px; height: 128.5px; }
+  .hero-shade { background: rgba(0,0,0,.75); }
+  .hero .inner { padding: 16.5px 16px 0; align-items: flex-start; gap: 16px; } /* 104px banner, top padding only (as the reference) */
+  .hero-copy { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; min-width: 0; }
+  /* Mobile text styles follow the Bottler variations mobile frame (305:33376): TCCC Unity fonts */
+  .hero h1 { max-width: 235px; font-family: "Unity Headline", var(--f-fig); font-size: 16px; line-height: 23px; letter-spacing: -.6px; } /* breaks after "was", as in Figma */
+  /* Pill as test.coke2home.com/mfgaddress: Figtree 600, one line (it may wrap only below 360px) */
+  .badge { gap: 5.684px; padding: 5.053px 8.842px 5.053px 6.316px; font: 600 10px/12.237px var(--f-fig); white-space: nowrap; border-width: .632px; }
+  .badge-icon { width: 11.368px; height: 11.368px; }
+
+  .plants { padding-top: 16px; }
+  @media (max-width: 359px) { .badge { white-space: normal; border-radius: 12px; } } /* badge wraps to two lines on very narrow phones */
+  .plants-head { flex-wrap: wrap; gap: 8px; min-height: 35px; } /* below ~345px the tools drop under the title */
+  .section-title, .eyebrow { white-space: nowrap; }
+  /* Fonts as test.coke2home.com/mfgaddress: the row fits heading + search + VIEW ALL on one line down to ~345px */
+  .eyebrow { font-family: var(--f-lato); font-weight: 500; font-size: 8px; line-height: 12px; margin-bottom: 4px; }
+  .section-title { font-family: "Unity Text", var(--f-lato); font-weight: 700; font-size: 16px; line-height: normal; letter-spacing: -.28px; }
+  .plants-tools { gap: 5.333px; }
+  /* 93.333 at the 402 frame; narrower phones (down to ~345px) shrink the field so heading, search and VIEW ALL stay on one row */
+  .search { width: clamp(64px, calc(100vw - 282px), 93.333px); height: 24px; gap: 5.333px; padding: 0 12px 0 6px; border-width: .667px; border-radius: 666px; }
+  .search:focus-within { width: clamp(64px, calc(100vw - 282px), 93.333px); }
+  .search img { width: 10.667px; height: 10.667px; }
+  /* Figma's 8px text: the input is 16px (so iOS does not zoom on focus) drawn at half size.
+     Left = padding 6 + icon 10.667 + gap 5.333. */
+  .search input { position: absolute; left: 22px; top: 0; width: calc((100% - 34px) * 2); height: 200%; transform: scale(.5); transform-origin: 0 0;
+    font-family: "Unity Text", var(--f-lato); font-weight: 500; font-size: 16px; }
+  .search input::placeholder { font-family: "Unity Text", var(--f-lato); font-weight: 500; font-size: 16px; }
+  .btn-dark { height: 24px; padding: 0 13.08px; border-radius: 1188px; font-family: var(--f-lato); font-weight: 500; font-size: 8px; letter-spacing: 1.0107px; }
+
+  .cards { gap: 10px; padding: 16px 0; }
+  .empty { min-height: 198px; padding: 16px var(--gutter); } /* = card row: 16 + 166 + 16 */
+  .card { flex-basis: 236px; height: 166px; min-height: 0; gap: 7px; padding: 13px 14px; border-width: 1px; border-radius: 13px; }
+  .card-top { gap: 8px; }
+  .card-name { font-family: "Unity Text", var(--f-lato); font-weight: 500; font-size: 12.5px; line-height: 15px; letter-spacing: -.1875px; }
+  .card-state { margin-top: 2px; font-size: 7.5px; letter-spacing: .75px; }
+  .code-badge { padding: 3px 6px; border-radius: 6px; border-width: 1px; font-size: 9.5px; letter-spacing: .57px; }
+  /* fixed 166px card: long addresses stop at 5 lines */
+  .card-addr { min-height: 0; overflow: hidden; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 5; line-clamp: 5;
+    font-family: "Unity Text", var(--f-lato); font-weight: 400; font-size: 9.5px; line-height: 13.11px; }
+  .card-foot { gap: 6px; padding-top: 7px; border-top-width: 1px; }
+  .card-foot .lbl { font-size: 7.5px; letter-spacing: .83px; }
+  .card-foot .num { font-size: 10.5px; }
+
+  .explore { padding: 0 16px 16px; }
+  .explore .section-title { margin-bottom: 16px; }
+  .explore-grid { gap: 10px; }
+  .explore-card { height: 110px; border-radius: 16px; }
+  .explore-card span.label { left: 13px; right: 13px; bottom: 11px; font-family: "Unity Text", var(--f-lato); font-weight: 600; font-size: 14px; line-height: 17.7px; letter-spacing: -.3px; }
+
+  .trail { --c: 37px; --name: 25.43px; --name-lh: 30px; --gap: 14.5px; --item: 24px; --row1: 25px; --row2: 85px;
+    height: 155px; margin-top: 0; }
+
+  .plants-dialog { width: calc(100vw - 32px); padding-top: 32px; } /* close button sits in the 32px above the card */
+  .modal-card { border: 0; border-radius: 16px; }
+  .modal-scroll { max-height: calc(100vh - 112px); max-height: calc(100dvh - 112px); }
+  .modal-close { top: 0; right: 13px; width: 24px; height: 24px; padding: 0; }
+  .plants-table th:nth-child(1) { width: 48px; }
+  .plants-table th:nth-child(2) { width: auto; }
+  .plants-table th:nth-child(4) { width: 96px; }
+  .plants-table th { height: 28px; padding: 9px 6px; font-family: "Unity Text", var(--f-mono); font-weight: 500; font-size: 8px; line-height: 10.4px; letter-spacing: .8px; white-space: nowrap; }
+  .plants-table th:first-child { padding-left: 12px; }
+  .plants-table th:last-child { padding-right: 12px; text-align: right; }
+  .plants-table th .d { display: none; }
+  .plants-table th .m { display: inline; }
+  .plants-table .col-addr { display: none; }
+  .plants-table td { padding: 10px 6px; border: 1px solid var(--line); }
+  .plants-table td:first-child { padding-left: 12px; }
+  .plants-table td:last-child { padding-right: 12px; text-align: right; }
+  .t-code { padding: 0; font-family: "Unity Text", var(--f-mono); font-weight: 500; font-size: 10px; letter-spacing: .475px; }
+  .t-name { font-size: 11.5px; line-height: 14.4px; letter-spacing: -.12px; }
+  .t-state { margin-top: 2px; font-size: 7.5px; letter-spacing: .75px; color: var(--muted-2); }
+  .plants-table .addr-inline { display: block; margin: 0; font: 400 9.5px/13.3px "Unity Text", var(--f-fig); color: var(--muted-2); }
+  .t-num { font: 400 9px var(--f-mono); letter-spacing: 0; }
+  .copy-btn { display: none; }
+}

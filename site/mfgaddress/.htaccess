@@ -1,0 +1,46 @@
+# /mfgaddress — static. Real Apache 2.4 on Elastic Beanstalk (not LiteSpeed): keep every <FilesMatch> multi-line.
+Options -Indexes
+DirectoryIndex index.html
+
+# "/<folder>" without the slash never reaches the RewriteRules below (per-directory rules only see paths
+# inside the folder), and mod_dir would answer with an http:// redirect. Send it straight to https.
+<If "%{REQUEST_URI} =~ m#^/[^/]+$# && -d %{REQUEST_FILENAME}">
+  Redirect 301 "https://%{HTTP_HOST}%{REQUEST_URI}/"
+</If>
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  # Turning RewriteEngine on here stops the root rules applying, so repeat the root's HTTP->HTTPS redirect.
+  RewriteCond %{HTTP:X-Forwarded-Proto} =http
+  RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [R=301,L]
+  # /mfgaddress -> /mfgaddress/ in one hop on https (mod_dir would redirect to http:// behind the load balancer).
+  RewriteCond %{REQUEST_FILENAME} -d
+  RewriteCond %{REQUEST_URI} !/$
+  RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI}/ [R=301,L]
+  # No dotfiles, VERSION is fine.
+  RewriteRule (^|/)\. - [F]
+</IfModule>
+
+<IfModule mod_headers.c>
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=()"
+  Header always set Content-Security-Policy "default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; font-src 'self'; connect-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'"
+</IfModule>
+
+# The environment sends Cache-Control: no-store on everything. CSS/JS/JSON carry ?v=<git sha>, so browsers may keep
+# them a week; images and fonts are not versioned, so only a day (a replaced image shows up within 24 h). HTML stays uncached.
+<FilesMatch "\.(css|js|json)$">
+  <IfModule mod_headers.c>
+    Header set Cache-Control "public, max-age=604800"
+    Header unset Pragma
+    Header unset Expires
+  </IfModule>
+</FilesMatch>
+<FilesMatch "\.(webp|svg|woff2|jpe?g|png)$">
+  <IfModule mod_headers.c>
+    Header set Cache-Control "public, max-age=86400"
+    Header unset Pragma
+    Header unset Expires
+  </IfModule>
+</FilesMatch>

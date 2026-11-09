@@ -1,0 +1,18 @@
+{
+  "source": "CQCC-15 slide https://api.gs1datakart.org/files/render?file_key=39771/tmp/Slide1.JPG (copy: docs/design/can-plants-slide-cqcc15.jpg), transcribed verbatim 29 Oct 2026; all-caps addresses set in mixed case like the Figma tiles (letters unchanged, 30 Oct)",
+  "note": "Plant code = first three characters of the batch number printed on the bottom of the can.",
+  "plants": [
+    { "code": "TLC", "address": "Hindustan Coca-Cola Beverages Pvt. Ltd., Plot No. 1 & 2, Food Processing Park, Sy. No. 168 & 170, Banda Thimmapur - Village, Mulug - Mandal, Siddipet - Dist, Telangana - 502336", "fssai": "13624999000016" },
+    { "code": "KG1", "address": "Kandhari Beverages Pvt Ltd,Saha; 460,HSIIDC,Industrial growth Centre,Saha, Ambala, Haryana-133104", "fssai": "10012064000074" },
+    { "code": "LBL", "address": "Ludhiana Beverages Pvt. Ltd. Unit-4; Village : Mehlanwali, H.B. No. 344, Hoshiarpur; Una Road,, Hoshiarpur-1 (Hoshiarpur), Hoshiarpur, Punjab-146110", "fssai": "10019063001369" },
+    { "code": "PNC", "address": "Hindustan Coca-Cola Beverages Private Limited; Gut No.1105/7/8/33, Pirangut, Tal- Mulshi, Mulshi, Pune, Maharashtra-412111", "fssai": "10012022000287" },
+    { "code": "KCN", "address": "Moon Beverages Limited, 2B/1,Ecotech III Udyog Kendra,Greater Noida, Dadri Tehsil -1, Gautam Buddha Nagar , Uttar Pradesh-201308", "fssai": "10012051000360" },
+    { "code": "IEB", "address": "Indo European Breweries Limited, Plot No. B-74/2, MIDC Waluj Industrial Area, Aurangabad Taluka, Aurangabad, Maharashtra-431136", "fssai": "11523999000437" },
+    { "code": "TRP", "address": "SLMG Beverages Private Limited, Plot No. A1-4/B1-2, Village-Chirra, UPSIDA, Industrial Area, Trishundi, Amethi Tahsil, Amethi, Uttar Pradesh-228159", "fssai": "12723999000246" },
+    { "code": "SAC", "address": "Kandhari Global Beverages Private Limited, Plot No E-569, Sanand Engineering Estate, Village : Hirapur, Taluka Sanand, Dist: Ahmedabad-382110, Gujarat , Sanand, Ahmedabad, Gujarat-382110", "fssai": "10018021003083" },
+    { "code": "BXR", "address": "SLMG Beverages Private Limited, Plot no NS IP-168 to193, BIADA Industrial Area, Nawanagar, Dumraon, Buxar, Bihar-802129", "fssai": "10425999000356" },
+    { "code": "DBL", "address": "Diamond Beverages Pvt Ltd, P 41, Taratala Road, Kolkata-700088, Kolkata, West Bengal-700088", "fssai": "10012031000040" },
+    { "code": "LOC", "address": "Hindustan Coca-Cola Beverages Pvt. Ltd., Plot No.A-1/1, A-1/2, A-1/3, MIDC Additional Lote-Parshuram Industrial Area, Satvingaon,, Khed, Ratnagiri, Maharashtra-415708", "fssai": "11525996000407" },
+    { "code": "CTC", "address": "Hindustan Coca-Cola Beverages Pvt. Ltd., Sy No.127 to 134, Kapugunneri Village, Srikalahasti Mandal, Srikalahasti, Tirupathi, Andhra Pradesh-517641", "fssai": "10012044000032" }
+  ]
+}

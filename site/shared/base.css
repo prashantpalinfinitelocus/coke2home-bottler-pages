@@ -1,0 +1,139 @@
+/* Shared by mfgaddress/ and experiences/: fonts, tokens, header, banner, footer.
+   Every value is taken from the Figma file "Client flie_ThumsUp" (page Bottler LP): desktop frames are 1280 wide,
+   mobile frames 402 (their 62 px iOS status bar is not part of the page). Below 768 px the mobile values apply.
+   The two pages' frames differ in places (logo size, footer fonts) — .page-mfg / .page-exp follow each frame. */
+
+@font-face { font-family: "Unity Headline"; src: url("fonts/TCCC-UnityHeadline-Regular.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Unity Headline"; src: url("fonts/TCCC-UnityHeadline-Bold.woff2") format("woff2"); font-weight: 700; font-display: swap; }
+@font-face { font-family: "Unity Text"; src: url("fonts/TCCC-UnityText-Regular.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Unity Text"; src: url("fonts/TCCC-UnityText-Bold.woff2") format("woff2"); font-weight: 700; font-display: swap; }
+/* Figma also uses Unity Headline Light (300) and Unity Text Medium (Dev Mode CSS: font-weight 600). Those files are not in
+   the licensed set we have (bundle + coca-cola.com serve Regular/Bold only), so these weights fall back to Regular / Bold. */
+@font-face { font-family: "Unity Headline"; src: url("fonts/TCCC-UnityHeadline-Regular.woff2") format("woff2"); font-weight: 300; font-display: swap; }
+@font-face { font-family: "Unity Text"; src: url("fonts/TCCC-UnityText-Bold.woff2") format("woff2"); font-weight: 500 600; font-display: swap; }
+@font-face { font-family: "Lato"; src: url("fonts/Lato2-Regular.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Lato"; src: url("fonts/Lato2-Medium.woff2") format("woff2"); font-weight: 500; font-display: swap; }
+@font-face { font-family: "Lato"; src: url("fonts/Lato2-Heavy.woff2") format("woff2"); font-weight: 800; font-display: swap; }
+@font-face { font-family: "Figtree"; src: url("fonts/Figtree-400.woff2") format("woff2"); font-weight: 300 900; font-display: swap; }
+@font-face { font-family: "DM Mono"; src: url("fonts/DMMono-400.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "DM Mono"; src: url("fonts/DMMono-500.woff2") format("woff2"); font-weight: 500; font-display: swap; }
+
+:root {
+  --ink: #141113;
+  --body: #43393b;
+  --muted: #776b6d;
+  --muted-2: #7b6f71;
+  --line: #e6dedb;
+  --line-strong: #d3c8c4;
+  --red: #f40009;
+  --red-text: #d40008;
+  --row-alt: #f7f3f1;
+  --headline: "Unity Headline", "Helvetica Neue", Arial, sans-serif;
+  --text: "Unity Text", "Helvetica Neue", Arial, sans-serif;
+  --lato: "Lato", "Helvetica Neue", Arial, sans-serif;
+  --figtree: "Figtree", "Helvetica Neue", Arial, sans-serif;
+  --mono: "DM Mono", ui-monospace, Menlo, monospace;
+  --gutter: 16px;
+  --content: 1120px;
+}
+@media (min-width: 768px) { :root { --gutter: clamp(24px, 6.25vw, 80px); } }
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: #fff; color: var(--ink); font-family: var(--text); font-size: 16px; line-height: normal;
+  -webkit-font-smoothing: antialiased; overflow-x: hidden;
+  /* Short pages (tall phones): the footer sits at the bottom of the screen, not above a blank band. */
+  display: flex; flex-direction: column; min-height: 100vh; min-height: 100dvh; }
+body > main { flex: 1 0 auto; }
+h1, h2, h3, p { margin: 0; }
+img { display: block; max-width: 100%; }
+a { color: inherit; }
+button { font: inherit; color: inherit; }
+a, button { -webkit-tap-highlight-color: transparent; } /* no blue flash on tap; keyboard focus keeps :focus-visible */
+[hidden] { display: none !important; }
+.visually-hidden { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+:focus-visible { outline: 2px solid var(--red); outline-offset: 2px; }
+
+/* The content column: 1120 px wide at the 1280 design (80 px gutters), 16 px gutters on phones. */
+.wrap { width: 100%; max-width: calc(var(--content) + 2 * var(--gutter)); margin: 0 auto; padding: 0 var(--gutter); }
+
+/* ---- Header (505:4161 desktop; 505:4697 / 543:7996 mobile) ---- */
+.site-header { background: #fff; border-bottom: 1px solid var(--line); }
+.site-header__inner { display: flex; align-items: center; height: 60px; padding: 0 20px; }
+.site-header__logo { width: 80.86px; height: 12.94px; }
+.page-exp .site-header__logo { width: 125px; height: 20px; }
+@media (min-width: 768px) {
+  /* The 1280 desktop frame stays centred on wider screens: logo at frame + 60, content at + 80. The footer text keeps
+     Figma's 16 px from the page edges at every width (links/© left, trademark owner right). */
+  .site-header__inner { max-width: 1280px; height: 80px; margin: 0 auto; padding: 0 60px; }
+  .site-header__logo, .page-exp .site-header__logo { width: 125px; height: 20px; }
+}
+
+/* ---- Red banner (505:4312 / 543:7957 desktop; 505:4718 and 543:8017 mobile) ---- */
+.banner { position: relative; overflow: hidden; height: 104px; background: #d60013; color: #fff; }
+.banner__art { position: absolute; top: -10.67px; left: 34.1%; width: 65.9%; max-width: none; height: auto; pointer-events: none; }
+.banner::after { content: ""; position: absolute; inset: 0; background: rgba(0, 0, 0, .75); }
+.banner__inner { position: relative; z-index: 1; height: 100%; padding-top: 16.5px; }
+.banner__lead { display: flex; align-items: flex-start; gap: 16px; }
+.banner__thumb { flex: none; width: 54.87px; height: 54px; border-radius: 8px; object-fit: cover; object-position: 60% 40%; }
+.banner__copy { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; }
+.banner__title { font-family: var(--headline); font-weight: 700; font-size: 16px; line-height: 23px; letter-spacing: -.6px; width: 235px; }
+.pill-badge { display: inline-flex; align-items: center; gap: 5.684px; padding: 5.053px 8.842px 5.053px 6.316px; border: .632px solid rgba(255, 255, 255, .4);
+  border-radius: 631px; background: rgba(0, 0, 0, .14); font-family: var(--figtree); font-weight: 600; font-size: 10px; line-height: 12.237px; white-space: nowrap; }
+.pill-badge img { width: 11.368px; height: 11.368px; }
+/* Campaign / terms banner (mobile 543:8017): 64 tall, #ce1924 with the gradient, title only. */
+.banner--page { height: 64px; background: #ce1924; }
+.banner--page::after { background: linear-gradient(180deg, rgba(20, 2, 5, .74), rgba(20, 2, 5, .48) 46%, rgba(20, 2, 5, .72)); }
+.banner--page .banner__art { top: -43.83px; left: 27.49%; width: 75.45%; }
+.banner--page .banner__inner { display: flex; align-items: center; padding-top: 0; }
+.banner--page .banner__title { width: auto; }
+/* Campaign / terms banner switches to the desktop frame at 768 px (title only, fits). */
+@media (min-width: 768px) {
+  .banner--page { height: 94px; background: #c50d19; }
+  .banner--page .banner__art { top: -64.46px; left: calc(50% + 107.98px); width: 445.5px; }
+  .banner--page .banner__title { font-size: 32px; line-height: 38.791px; letter-spacing: -1.0119px; white-space: nowrap; }
+}
+/* The landing banner's desktop row (title + pill) needs ~1100 px: between 768 and 1199 the mobile layout stays. */
+@media (min-width: 1200px) {
+  .banner { height: 94px; background: #c50d19; }
+  .banner::after { background: linear-gradient(180deg, rgba(20, 2, 5, .74), rgba(20, 2, 5, .48) 46%, rgba(20, 2, 5, .72)); }
+  .banner__art { top: -64.46px; left: calc(50% + 107.98px); width: 445.5px; }
+  .banner__inner { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding-top: 0; }
+  .banner__lead { flex: 1; align-items: center; gap: 24px; }
+  .banner__lead .pill-badge { margin-left: auto; }
+  .banner__copy { display: contents; }
+  .banner__title { width: auto; font-size: 26.985px; line-height: 38.791px; letter-spacing: -1.0119px; white-space: nowrap; }
+  .pill-badge { gap: 9.587px; padding: 8.522px 14.913px 8.522px 10.652px; border-width: 1.065px; border-radius: 1064px;
+    font-family: var(--headline); font-weight: 700; font-size: 16.866px; line-height: 20.638px; }
+  .pill-badge img { width: 19.174px; height: 19.174px; }
+}
+/* Narrow phones (< 360): the 235 px title and the pill must not run off the screen. */
+.banner__copy { min-width: 0; }
+.banner__title { max-width: 100%; }
+@media (max-width: 359px) {
+  .pill-badge { white-space: normal; }
+}
+
+/* ---- Brand information above the footer (Bottler_-coke file XEbzTHZcZp1P7aT3N5LMLP, 5 Nov: CAN 566:6051 / 566:6035,
+   campaign 566:6075 / 566:6067). Vegetarian mark, then the brands' product statements, as set in Figma. ---- */
+.brand-info { display: flex; flex-direction: column; gap: 16px; padding-top: 16px; padding-bottom: 16px; }
+.brand-info__group { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; }
+.brand-info__veg { width: 12px; height: 14px; }
+.brand-info__text { align-self: stretch; font-family: var(--text); font-weight: 400; font-size: 12px; line-height: 18.458px; color: var(--body); }
+.brand-info__text p { white-space: pre-wrap; } /* keeps Figma's double space after "FANTA:" */
+@media (min-width: 768px) {
+  .brand-info { gap: 20.139px; padding-top: 24px; padding-bottom: 32px; }
+}
+
+/* ---- Footer (Bottler_-coke: 561:4547 / 561:4957 landing; 561:2512 / 561:2685 campaign) ---- */
+.site-footer__wave { display: block; width: 100%; height: 21px; }
+.site-footer__inner { display: flex; flex-direction: column; gap: 7px; max-width: none; padding: 12px 16px 16px; }
+.site-footer__row { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 23px; }
+.site-footer__links { display: flex; align-items: center; gap: 5px; margin: 0; padding: 0; list-style: none;
+  font-family: var(--figtree); font-weight: 600; font-size: 10.5px; line-height: normal; }
+.site-footer__links a { color: var(--body); text-decoration: none; }
+.site-footer__links a:hover { text-decoration: underline; }
+.site-footer__links li + li::before { content: "|"; margin-right: 5px; color: var(--line-strong); }
+.site-footer__legal { font-family: var(--figtree); font-weight: 700; font-size: 9px; line-height: 13.5px; color: var(--muted-2); }
+.page-exp .site-footer__links { font-family: var(--text); font-weight: 600; }
+.page-exp .site-footer__legal { font-family: var(--headline); font-weight: 700; }

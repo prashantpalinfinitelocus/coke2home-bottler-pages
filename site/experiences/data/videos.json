@@ -1,0 +1,20 @@
+{
+  "source": "CQCC-39 videos, rotated to start on Truth & Spice: same cycle as the ticket (Coke Studio → Toofani Biryani Hunt → Truth & Spice → …), and the Figma frames centre Truth & Spice with Toofani Biryani Hunt left, Coke Studio right, first dot active. Thumbnails from the Figma campaign page.",
+  "videos": [
+    {
+      "id": "8WV0PQWYpO4",
+      "title": "Sprite Truth & Spice",
+      "img": "img/video-truth-and-spice.webp"
+    },
+    {
+      "id": "n5lXzqhbqWU",
+      "title": "Coke Studio",
+      "img": "img/video-coke-studio.webp"
+    },
+    {
+      "id": "Hq_9yxqz9yY",
+      "title": "Toofani Biryani Hunt",
+      "img": "img/video-toofani-biryani-hunt.webp"
+    }
+  ]
+}
