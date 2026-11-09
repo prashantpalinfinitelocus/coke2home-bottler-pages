@@ -167,28 +167,43 @@ function resolveAssets(root) {
 resolveAssets(document);
 
 /* ---------- Brand trail: seamless loop, one set per 25s, Row 1 L→R, Row 2 R→L ---------- */
+const el = (tag, className, children = []) => {
+  const node = document.createElement(tag);
+  if (className) node.className = className;
+  node.append(...children);
+  return node;
+};
 function brandItem(b, i, copy) {
-  return `
-    <a class="brand" href="${brandUrl(b.slug)}" target="_blank" rel="noopener" data-brand="${esc(b.color)}" data-tilt="${TRAIL_TILTS[i % TRAIL_TILTS.length]}"${copy ? ' tabindex="-1" aria-hidden="true"' : ` aria-label="${esc(b.name)} (opens in a new tab)"`}>
-      <span class="brand__mark">
-        <span class="brand__circle"></span>
-        <span class="brand__bottle"><img src="../img/brands/${b.slug}.webp" alt="" loading="lazy" decoding="async"></span>
-        <span class="brand__cta">Explore</span>
-      </span>
-      <span class="brand__name">${esc(b.name)}<sup>®</sup></span>
-    </a>`;
+  const a = el("a", "brand");
+  a.href = brandUrl(b.slug);
+  a.target = "_blank";
+  a.rel = "noopener";
+  a.dataset.brand = b.color;
+  a.dataset.tilt = TRAIL_TILTS[i % TRAIL_TILTS.length];
+  if (copy) { a.tabIndex = -1; a.setAttribute("aria-hidden", "true"); }
+  else a.setAttribute("aria-label", `${b.name} (opens in a new tab)`);
+  const img = document.createElement("img");
+  img.src = `../img/brands/${b.slug}.webp`;
+  img.alt = "";
+  img.loading = "lazy";
+  img.decoding = "async";
+  a.append(
+    el("span", "brand__mark", [el("span", "brand__circle"), el("span", "brand__bottle", [img]), el("span", "brand__cta", ["Explore"])]),
+    el("span", "brand__name", [b.name, el("sup", "", ["®"])]),
+  );
+  return a;
 }
 let trailWidth = 0;
 function buildTrail() {
   trailWidth = window.innerWidth;
   document.querySelectorAll(".trail__row").forEach((row, r) => {
     const track = row.querySelector(".trail__track");
-    const items = copy => BRAND_ROWS[r].map((b, i) => brandItem(b, i + r * 3, copy)).join("");
-    track.innerHTML = items(false);
+    const items = copy => BRAND_ROWS[r].map((b, i) => brandItem(b, i + r * 3, copy));
+    track.replaceChildren(...items(false));
     const set = track.scrollWidth;
     // repeat the set until one copy can scroll fully past the screen without showing a gap
     const copies = Math.max(2, Math.ceil(trailWidth / set) + 1);
-    track.insertAdjacentHTML("beforeend", items(true).repeat(copies - 1));
+    for (let c = 1; c < copies; c++) track.append(...items(true));
     track.style.setProperty("--set", `${set}px`);
     // CSP: no inline style attributes, so the per-brand custom properties are set through the CSSOM
     track.querySelectorAll(".brand").forEach(a => { a.style.setProperty("--brand", a.dataset.brand); a.style.setProperty("--tilt", a.dataset.tilt + "deg"); });
