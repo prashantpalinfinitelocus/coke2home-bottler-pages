@@ -2,14 +2,15 @@ app:
   applicationId: ${APP_ID:66b65f23-412c-45eb-8cbc-39cb9e727651}
   env: ${APP_ENV:Development}
   host: ${APP_HOST:http://localhost:8080}
-  # Public pages: no login. Seeds make sure every page is visited.
-  seedPaths:
-    - /mfgaddress/
-    - /mfgaddress/mbl/
-    - /experiences/
-    - /experiences/terms-and-service/
+  # Public pages: no login.
 
 hawk:
   spider:
     base: true
     ajax: true # plant cards, tables and carousels are rendered by JavaScript
+    # The site root belongs to another application, so the crawl starts from each page folder.
+    seedPaths:
+      - /mfgaddress/
+      - /mfgaddress/mbl/
+      - /experiences/
+      - /experiences/terms-and-service/
