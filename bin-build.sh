@@ -27,7 +27,7 @@ for page in "${PAGES[@]}"; do
   # Sync in place (not rm -rf): the local preview bind-mounts these folders.
   rsync -a --delete --exclude '.DS_Store' --exclude '/shared/' --exclude '/VERSION' "site/$page/" "$out/"
   rsync -a --delete --exclude '.DS_Store' site/shared/ "$out/shared/"
-  find "$out" -name '*.html' -print0 | xargs -0 sed -i '' "s/__VERSION__/$SHA/g"
+  find "$out" -name '*.html' -print0 | xargs -0 perl -pi -e "s/__VERSION__/$SHA/g"
   printf '%s@%s\n' "$SHA" "$STAMP" > "$out/VERSION"
   if grep -rq '__VERSION__' "$out"; then echo "error: unstamped __VERSION__ in $out" >&2; exit 1; fi
   if find "$out" \( -name '.DS_Store' -o -name '._*' -o -name '*~' -o -iname '*backup*' \) | grep -q .; then
